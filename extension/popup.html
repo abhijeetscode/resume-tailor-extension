@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Resume Tailor</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <h1>Resume Tailor</h1>
+    <label for="jd">Job description <span id="source"></span></label>
+    <textarea id="jd" rows="14" placeholder="Paste the job description here"></textarea>
+    <button id="embedded" class="secondary" hidden>Open the embedded job board</button>
+    <button id="generate">Generate resume</button>
+    <p id="status" role="status"></p>
+    <button id="open" class="secondary" hidden>Open PDF</button>
+    <script src="popup.js"></script>
+  </body>
+</html>

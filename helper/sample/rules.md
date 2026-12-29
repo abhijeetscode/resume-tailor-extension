@@ -1,0 +1,4 @@
+- Start each bullet with a strong past-tense verb.
+- Keep the numbers from the CV.
+- Order sections: Summary, Skills, Experience, Education.
+- Do not use first person.

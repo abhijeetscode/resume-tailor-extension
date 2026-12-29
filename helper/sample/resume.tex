@@ -1,0 +1,38 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+% Keeps ligatures and dashes readable to applicant tracking systems.
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage[margin=0.7in]{geometry}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{leftmargin=1.2em, itemsep=2pt, topsep=3pt}
+\setlength{\parindent}{0pt}
+\pagestyle{empty}
+
+\newcommand{\resumesection}[1]{\vspace{8pt}{\large\bfseries #1}\par\vspace{2pt}\hrule\vspace{5pt}}
+\newcommand{\job}[3]{\textbf{#1}, #2\hfill #3\par}
+
+\begin{document}
+
+{\LARGE\bfseries Full Name}\par
+\vspace{3pt}
+City \textperiodcentered{} \href{mailto:email@example.com}{email@example.com}
+
+\resumesection{Summary}
+Two-line summary.
+
+\resumesection{Skills}
+Comma-separated skills.
+
+\resumesection{Experience}
+\job{Title}{Company}{Start -- End}
+\begin{itemize}
+  \item Achievement.
+\end{itemize}
+
+\resumesection{Education}
+Degree, University \hfill Year
+
+\end{document}
