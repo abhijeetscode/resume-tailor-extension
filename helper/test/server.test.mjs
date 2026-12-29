@@ -96,6 +96,7 @@ beforeEach(async () => {
 test("saves a PDF named after the company and role, without overwriting", async () => {
   const first = await finish("Backend role");
   assert.equal(first.status, "done", first.error);
+  assert.ok(first.elapsedMs >= 0);
   assert.equal(path.basename(first.file), "Resume_Acme-Inc_Dev-Ops.pdf");
   assert.equal((await call("GET", `/jobs/${first.id}/pdf`)).text, "%PDF-fake");
   const second = await finish("Backend role");
