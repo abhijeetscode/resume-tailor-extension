@@ -8,7 +8,7 @@ import { loadConfig } from "../config.mjs";
 import { createServer } from "../server.mjs";
 import { parseReply } from "../tailor.mjs";
 
-// Stand-ins for Claude Code and LaTeX, so the tests need neither.
+// Stand-ins for Claude Code and Tectonic, so the tests need neither.
 const EXTENSION = "chrome-extension://test";
 const GOOD = "COMPANY: Acme, Inc.\nROLE: Dev / Ops\n\\documentclass{article}\n\\begin{document}hi\\end{document}";
 let dir, config, server, port;
@@ -84,12 +84,12 @@ beforeEach(async () => {
   config.outputDir = await mkdtemp(path.join(dir, "out-"));
   config.claudeCommand = await fakeClaude([GOOD]);
   // Fails on "BROKEN"; reports 2 pages on "LONG".
-  config.latex = await script(
-    "latex.cjs",
+  config.tectonicCommand = await script(
+    "tectonic.cjs",
     `const fs = require("fs"); const tex = fs.readFileSync("resume.tex", "utf8");
-     if (tex.includes("BROKEN")) { console.log("! Undefined control sequence."); process.exit(1); }
+     if (tex.includes("BROKEN")) { fs.writeFileSync("resume.log", "! Undefined control sequence."); process.exit(1); }
      fs.writeFileSync("resume.pdf", "%PDF-fake");
-     console.log("Output written on resume.pdf (" + (tex.includes("LONG") ? "2 pages" : "1 page") + ", 9 bytes).");`,
+     fs.writeFileSync("resume.log", "Output written on resume.xdv (" + (tex.includes("LONG") ? "2 pages" : "1 page") + ", 9 bytes).");`,
   );
 });
 

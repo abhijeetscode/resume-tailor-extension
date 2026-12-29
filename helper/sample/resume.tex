@@ -1,9 +1,11 @@
 \documentclass[10pt,a4paper]{article}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
-% Keeps ligatures and dashes readable to applicant tracking systems.
-\input{glyphtounicode}
-\pdfgentounicode=1
+\usepackage{fontspec}
+% No ligatures, so words like "office" stay readable to applicant tracking systems.
+\setmainfont{lmroman10-regular.otf}[
+  BoldFont=lmroman10-bold.otf,
+  ItalicFont=lmroman10-italic.otf,
+  Ligatures=NoCommon,
+]
 \usepackage[margin=0.7in]{geometry}
 \usepackage{enumitem}
 \usepackage[hidelinks]{hyperref}

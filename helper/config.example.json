@@ -3,7 +3,6 @@
   "template": "~/career-ops/templates/resume.tex",
   "rules": ["~/career-ops/config/profile.yml", "~/career-ops/modes/_profile.md"],
   "outputDir": "~/Downloads",
-  "latex": "pdflatex",
   "maxPages": 1,
   "model": null,
   "keepTex": false

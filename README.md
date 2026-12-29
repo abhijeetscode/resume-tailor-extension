@@ -34,7 +34,7 @@ You need:
 
 - [Node.js](https://nodejs.org) 20.11 or later
 - [Claude Code](https://code.claude.com/docs), logged in
-- LaTeX: `brew install --cask mactex-no-gui`, then open a new terminal
+- [Tectonic](https://tectonic-typesetting.github.io), which compiles the LaTeX: `brew install tectonic`. It downloads the packages your template needs on first use, so the first resume takes longer and needs an internet connection
 
 1. Start the helper and leave it running:
 
@@ -59,10 +59,9 @@ Edit the paths in `helper/config.json`, then restart the helper. Git ignores thi
 | Setting | Meaning | Default |
 | --- | --- | --- |
 | `cv` | Your CV, such as `cv.md` | required |
-| `template` | Your LaTeX template. `.cls`, `.sty` and image files beside it are found automatically | required |
+| `template` | Your LaTeX template. `.cls`, `.sty` and image files beside it are found automatically. It must compile with Tectonic (XeTeX) | required |
 | `rules` | Files with your content and styling rules | none |
 | `outputDir` | Where PDFs are saved | `~/Downloads` |
-| `latex` | `pdflatex` or `xelatex` | `pdflatex` |
 | `maxPages` | Page limit | `1` |
 | `model` | Claude model, or `null` for your Claude Code default | `null` |
 | `keepTex` | Also save the `.tex` file | `false` |
@@ -71,7 +70,7 @@ Edit the paths in `helper/config.json`, then restart the helper. Git ignores thi
 
 - The extension reads a page only when you click it, and sends the text only to the helper on your own computer.
 - The helper sends your CV, template, rules and the job description to Claude through your Claude Code login.
-- Job pages are untrusted, so Claude runs with no tools: it can't read files or run commands. LaTeX runs with shell commands turned off.
+- Job pages are untrusted, so Claude runs with no tools: it can't read files or run commands. Tectonic runs with shell commands turned off.
 - Claude is told to use only facts from your CV and rules. Always read the resume before sending it.
 
 ## Known limits
@@ -85,4 +84,4 @@ Edit the paths in `helper/config.json`, then restart the helper. Git ignores thi
 cd helper && npm test
 ```
 
-The tests use stand-ins for Claude Code and LaTeX, so they need neither.
+The tests use stand-ins for Claude Code and Tectonic, so they need neither.
