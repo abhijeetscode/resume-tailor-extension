@@ -6,11 +6,11 @@ const here = import.meta.dirname;
 
 const DEFAULTS = {
   outputDir: "~/Downloads",
-  latex: "pdflatex",
   maxPages: 1,
   model: null,
   keepTex: false,
   claudeCommand: "claude",
+  tectonicCommand: "tectonic",
 };
 
 const SAMPLE = { cv: "sample/cv.md", template: "sample/resume.tex", rules: ["sample/rules.md"] };
@@ -22,8 +22,6 @@ export function loadConfig(file = path.join(here, "config.json")) {
   const resolve = (p) => path.resolve(base, p.replace(/^~(?=\/|$)/, homedir()));
 
   if (!config.cv || !config.template) throw new Error(`${file} must set "cv" and "template"`);
-  // lualatex is left out on purpose: it lets a document run code.
-  if (!["pdflatex", "xelatex"].includes(config.latex)) throw new Error('"latex" must be "pdflatex" or "xelatex"');
 
   config.cv = resolve(config.cv);
   config.template = resolve(config.template);
