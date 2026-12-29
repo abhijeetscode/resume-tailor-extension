@@ -1,10 +1,19 @@
 const HELPER = "http://127.0.0.1:8765";
 const POLL_MS = 1500;
+// Sets how fast the bar fills: about 75% after 30 seconds, a typical run.
+const PROGRESS_MS = 20_000;
 const $ = (id) => document.getElementById(id);
 
 function setStatus(text, isError = false) {
   $("status").textContent = text;
   $("status").classList.toggle("error", isError);
+}
+
+// An estimate from elapsed time: Claude doesn't report how far along it is.
+// It slows down as it fills, and stays below 95% until the PDF is ready.
+function showProgress(elapsedMs) {
+  $("progress").value = 0.95 * (1 - Math.exp(-elapsedMs / PROGRESS_MS));
+  $("progress").hidden = false;
 }
 
 async function callHelper(path, options) {
@@ -51,12 +60,14 @@ async function follow(jobId) {
         $("open").onclick = () => chrome.tabs.create({ url: `${HELPER}/jobs/${jobId}/pdf` });
         return;
       }
+      showProgress(job.elapsedMs);
       setStatus(`${job.step}… You can close this window.${warning}`);
       await new Promise((resolve) => setTimeout(resolve, POLL_MS));
     }
   } catch (error) {
     setStatus(error.message, true);
   } finally {
+    $("progress").hidden = true;
     $("generate").disabled = false;
   }
 }

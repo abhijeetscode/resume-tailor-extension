@@ -35,11 +35,13 @@ async function readJson(req) {
 
 export function createServer(config) {
   const jobs = new Map();
+  const startTimes = new Map();
 
   function start(jobDescription) {
     const id = randomUUID();
     const job = { status: "running", step: "Starting", sample: config.sample, warnings: [] };
     jobs.set(id, job);
+    startTimes.set(id, Date.now());
     tailor(jobDescription, config, (step) => (job.step = step)).then(
       (result) => {
         Object.assign(job, result, { status: "done" });
@@ -72,7 +74,7 @@ export function createServer(config) {
     const [, id, pdf] = req.url.match(/^\/jobs\/([\w-]+)(\/pdf)?$/) ?? [];
     const job = jobs.get(id);
     if (req.method !== "GET" || !job) throw new HttpError(404, "Not found. The helper may have restarted; generate again.");
-    if (!pdf) return sendJson(res, 200, job);
+    if (!pdf) return sendJson(res, 200, { ...job, elapsedMs: Date.now() - startTimes.get(id) });
     if (job.status !== "done") throw new HttpError(409, "The PDF isn't ready.");
     const data = await readFile(job.file).catch(() => {
       throw new HttpError(404, "The PDF was moved or deleted.");
